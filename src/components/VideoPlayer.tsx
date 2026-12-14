@@ -116,12 +116,31 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   const [dataSaverMode, setDataSaverMode] = useState<boolean>(() => storageService.getSettings().lowBandwidthMode);
 
   // Per-channel stream failover state (only cycles mirrors belonging to THIS channel)
+  // Includes automatic CORS / Mixed-Content proxy fallback on web hosts
   const streamCandidates = React.useMemo(() => {
-    const urls = [media.streamUrl, ...(media.backupStreamUrls || [])]
+    const rawUrls = [media.streamUrl, ...(media.backupStreamUrls || [])]
       .map((u) => u?.trim())
       .filter((u): u is string => Boolean(u));
-    return Array.from(new Set(urls));
-  }, [media.streamUrl, media.backupStreamUrls]);
+
+    const isHttpsPage = typeof window !== 'undefined' && window.location.protocol === 'https:';
+    const isWebHost = typeof window !== 'undefined' && (window.location.protocol === 'http:' || window.location.protocol === 'https:') && window.location.port !== '3000';
+
+    const expanded: string[] = [];
+    for (const u of rawUrls) {
+      const isEmbed = media.streamType === 'embed' || detectStreamType(u) === 'embed';
+      const isHttpOnly = u.toLowerCase().startsWith('http://');
+      if (isWebHost && !isEmbed && isHttpsPage && isHttpOnly) {
+        // Avoid Mixed-Content block by routing HTTP streams through the CORS proxy first
+        expanded.push(`/api/stream-proxy.php?url=${encodeURIComponent(u)}`);
+      } else {
+        expanded.push(u);
+        if (isWebHost && !isEmbed && (u.toLowerCase().includes('.m3u8') || media.streamType === 'hls')) {
+          expanded.push(`/api/stream-proxy.php?url=${encodeURIComponent(u)}`);
+        }
+      }
+    }
+    return Array.from(new Set(expanded));
+  }, [media.streamUrl, media.backupStreamUrls, media.streamType]);
 
   const [activeUrlIndex, setActiveUrlIndex] = useState(0);
   const [retryCount, setRetryCount] = useState(0);
@@ -133,11 +152,11 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
   const activeStreamUrl = streamCandidates[activeUrlIndex] || media.streamUrl;
   const resolvedStreamType =
-    media.streamType === 'embed' || detectStreamType(activeStreamUrl) === 'embed'
-      ? 'embed'
-      : activeStreamUrl.toLowerCase().includes('.m3u8') || media.streamType === 'hls'
+    activeUrlIndex === 0 && media.streamType
+      ? media.streamType
+      : activeStreamUrl.startsWith('/api/stream-proxy.php')
       ? 'hls'
-      : 'mp4';
+      : detectStreamType(activeStreamUrl);
 
   const controlsTimeoutRef = useRef<number | null>(null);
   const isLive = media.type === 'live' || activeStreamUrl.toLowerCase().includes('live') || duration === Infinity;

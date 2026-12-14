@@ -88,94 +88,82 @@ export const WORLD_GENRES = [
 
 // Rich starter catalog of verified working live TV streams
 export const GLOBAL_STARTER_CHANNELS: ChannelItem[] = [
-  // --- KID ZONE & CARTOONS (Verified working streams) ---
+  // --- KID ZONE & CARTOONS (Verified CORS:* streams) ---
   {
-    id: 'ch-cartoon-network',
-    name: 'Cartoon Network (India)',
-    logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/8/80/Cartoon_Network_2010_logo.svg',
-    streamUrl: 'https://drk6xq0vhn.gpcdn.net/live/cn_sd_abr/index.m3u8',
-    category: 'Kids',
-    country: 'Kid Zone 👶',
-    currentProgram: 'Ben 10, Teen Titans & Classic Toons',
-    epgDescription: 'Non-stop top-rated animation series, adventures, and cartoons for children of all ages.',
-  },
-  {
-    id: 'ch-cartoon-classics',
-    name: 'Cartoon Classics 24/7',
-    logoUrl: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=128&q=80',
-    streamUrl: 'https://daiconnect.com/live/hls/tvup/rk-cartoonclassics/578f4b7eb725168349ec0af81b21d388/index.m3u8',
-    category: 'Kids',
-    country: 'Kid Zone 👶',
-    currentProgram: 'Looney Tunes, Popeye & Vintage Cartoons',
-    epgDescription: 'Timeless classic animation, Popeye, Betty Boop, and Golden Age animated shorts restored.',
-  },
-  {
-    id: 'ch-abc-kids',
-    name: 'ABC Kids TV Zone',
+    id: 'ch-akili-kids',
+    name: 'Akili Kids! HD',
     logoUrl: 'https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=128&q=80',
-    streamUrl: 'https://c.mjh.nz/abc-kids.m3u8',
+    streamUrl: 'https://m6.livecdn.io/akilikids.co.ke/akilikids.smil/playlist.m3u8',
+    streamType: 'hls',
     category: 'Kids',
     country: 'Kid Zone 👶',
-    currentProgram: 'Preschool Learning & Animated Adventures',
-    epgDescription: 'Safe, educational, award-winning programs designed for young children and families.',
+    currentProgram: 'African & Global Kids Learning Cartoons',
+    epgDescription: 'Educational cartoons, storytelling, and fun learning adventures for children across Africa and the world.',
   },
   {
-    id: 'ch-abc-entertains',
-    name: 'ABC Entertains & Toons',
+    id: 'ch-baby-shark-tv',
+    name: 'Baby Shark & Kids TV HD',
     logoUrl: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=128&q=80',
-    streamUrl: 'https://c.mjh.nz/abc-me.m3u8',
+    streamUrl: 'https://newidco-babysharktv-1-us.roku.wurl.tv/playlist.m3u8',
+    streamType: 'hls',
     category: 'Kids',
     country: 'Kid Zone 👶',
-    currentProgram: 'Action Animated Series & Comedy Toons',
-    epgDescription: 'High-energy youth series, cartoons, gaming shows, and comedy animation.',
+    currentProgram: 'Pinkfong Songs & Animated Stories',
+    epgDescription: 'Non-stop musical animations, nursery rhymes, and colorful adventures for kids.',
   },
   {
     id: 'ch-3abn-kids',
     name: '3ABN Kids TV',
     logoUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=128&q=80',
     streamUrl: 'https://3abn.bozztv.com/3abn2/Kids_live/smil:Kids_live.smil/playlist.m3u8',
+    streamType: 'hls',
     category: 'Kids',
     country: 'Kid Zone 👶',
-    currentProgram: 'Nature Tales & Kids Bible Adventures',
+    currentProgram: 'Nature Tales & Kids Adventures',
     epgDescription: 'Wholesome family programming, science explorations, songs, and puppet adventures.',
   },
   {
-    id: 'ch-bejoy-kids',
-    name: 'BeJoy Kids Family TV',
+    id: 'ch-atfal-kids',
+    name: 'Atfal & Mawaheb Kids HD',
     logoUrl: 'https://images.unsplash.com/photo-1514539079130-25950c84af65?auto=format&fit=crop&w=128&q=80',
-    streamUrl: 'https://stream.paroledivita.org/bejoy.m3u8',
+    streamUrl: 'https://5aafcc5de91f1.streamlock.net/atfal1.com/atfal2/playlist.m3u8',
+    streamType: 'hls',
     category: 'Kids',
     country: 'Kid Zone 👶',
-    currentProgram: 'Animated Tales & Character Building',
-    epgDescription: 'Delightful animations, family storytelling, and cheerful songs for youngsters.',
+    currentProgram: 'Kids Talent & Animated Shows',
+    epgDescription: 'Fun-filled children entertainment, talent showcases, and family-friendly cartoons.',
   },
 
   // --- TECH, SCIENCE & SPACE EXPLORATION ---
   {
-    id: 'ch-discovery-channel',
-    name: 'Discovery Channel HD',
-    logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/2/23/Discovery_Channel_logo_2019.svg',
-    streamUrl: 'https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/DISCOVERYCHANNEL/CMAF/index.m3u8',
-    category: 'Tech',
-    country: 'Tech & Science 🔬',
-    currentProgram: 'Mythbusters, Engineering Feats & Science',
-    epgDescription: 'Premier international science and technology network exploring modern innovation and wildlife.',
-  },
-  {
     id: 'ch-discovery-science',
     name: 'Discovery Science HD',
     logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Discovery_Science_logo_2017.svg',
-    streamUrl: 'https://drk6xq0vhn.gpcdn.net/live/discovery_science_abr/index.m3u8',
+    streamUrl: 'https://cdnbarinas.tvzamora.com/dscience/index.m3u8',
+    streamType: 'hls',
     category: 'Tech',
     country: 'Tech & Science 🔬',
     currentProgram: 'How It\'s Made & Space Mysteries',
     epgDescription: 'In-depth tech documentaries, futuristic robotics, physics breakthroughs, and cosmos explorations.',
   },
   {
+    id: 'ch-cosmos-tv',
+    name: 'Cosmos Science & Space TV',
+    logoUrl: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=128&q=80',
+    streamUrl: 'https://video.hostingcaaguazu.com:19360/cosmostv/cosmostv.m3u8',
+    streamType: 'hls',
+    category: 'Tech',
+    country: 'Tech & Science 🔬',
+    currentProgram: 'Deep Space & Astronomy Documentaries',
+    epgDescription: '24/7 exploration of galaxies, space engineering, and scientific discoveries.',
+  },
+  {
     id: 'ch-nasa-hd',
     name: 'NASA TV HD',
     logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg',
     streamUrl: 'https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master.m3u8',
+    backupStreamUrls: ['https://ntv2.akamaized.net/hls/live/2013923/NASA-NTV2-HLS/master.m3u8'],
+    streamType: 'hls',
     category: 'Tech',
     country: 'USA / Tech 🚀',
     currentProgram: 'Live ISS Feed & Artemis Deep Space',
@@ -204,6 +192,17 @@ export const GLOBAL_STARTER_CHANNELS: ChannelItem[] = [
 
   // --- NIGERIAN & AFRICAN VERIFIED LIVE TV CHANNELS ---
   {
+    id: 'ch-ng-silverbird',
+    name: 'Silverbird News 24 (1080p)',
+    logoUrl: 'https://i.imgur.com/ssEAjq5.jpeg',
+    streamUrl: 'https://tc1-atunwadigital.streamguys1.com/silverbird/silverbirdtv/playlist.m3u8',
+    streamType: 'hls',
+    category: 'News',
+    country: 'Nigeria 🇳🇬',
+    currentProgram: 'Silverbird Live Bulletin & Business Today',
+    epgDescription: 'Premier Nigerian 24-hour national and African international news & entertainment network.',
+  },
+  {
     id: 'ch-ng-news-central',
     name: 'News Central HD',
     logoUrl: 'https://i.imgur.com/1oSxhmp.png',
@@ -215,23 +214,12 @@ export const GLOBAL_STARTER_CHANNELS: ChannelItem[] = [
     epgDescription: '24/7 pan-African news network broadcasting live from Lagos with breaking Nigerian and continental headlines.',
   },
   {
-    id: 'ch-ng-ait',
-    name: 'AIT Live (Africa Independent Television)',
-    logoUrl: 'https://upload.wikimedia.org/wikipedia/en/2/25/AIT_Logo.jpg',
-    streamUrl: 'https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_001/Stream/playlist.m3u8',
-    streamType: 'hls',
-    category: 'News',
-    country: 'Nigeria 🇳🇬',
-    currentProgram: 'Kakaaki & Global Satellite News',
-    epgDescription: 'Nigeria pioneer independent television network broadcasting news, current affairs, politics and cultural drama.',
-  },
-  {
     id: 'ch-ng-arise-news',
     name: 'Arise News HD',
     logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/e/e4/Arise_News_logo.png',
-    streamUrl: 'https://live20.bozztv.com/dvrfl06/astv/astv-arise/index.m3u8',
-    backupStreamUrls: ['https://www.youtube.com/channel/UCyEJX-kSj0kO1DXNHrlHgAA/live'],
-    streamType: 'hls',
+    streamUrl: 'https://www.youtube.com/channel/UCyEJX-kSj0kO1DXNHrlHgAA/live',
+    backupStreamUrls: ['https://live20.bozztv.com/dvrfl06/astv/astv-arise/index.m3u8'],
+    streamType: 'embed',
     category: 'News',
     country: 'Nigeria 🇳🇬',
     currentProgram: 'The Morning Show & Global News Hour',
@@ -328,26 +316,81 @@ export const GLOBAL_STARTER_CHANNELS: ChannelItem[] = [
     epgDescription: 'Nigerian news, current affairs, and community broadcasting network.',
   },
   {
-    id: 'ch-fifa-sports',
-    name: 'FIFA+ Live Football Channel',
-    logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/1/10/FIFA_logo_without_slogan.svg',
-    streamUrl: 'https://fifa-fifaplus1-1-au.samsung.wurl.tv/playlist.m3u8',
+    id: 'ch-ng-teleregency',
+    name: 'Tele Regency TV Nigeria',
+    logoUrl: 'https://teleregency.tv/logo-white.png',
+    streamUrl: 'https://streams.playtv.com.ng/Tele-Regency_TRTV/index.m3u8',
     streamType: 'hls',
-    category: 'Sports',
-    country: 'Sports ⚽',
-    currentProgram: 'World Cup Rewind & International Live Matches',
-    epgDescription: 'Official FIFA channel streaming world championship football archives, live domestic league matches, and player documentaries.',
+    category: 'News',
+    country: 'Nigeria 🇳🇬',
+    currentProgram: 'National Headlines & African Horizons',
+    epgDescription: 'Comprehensive Nigerian news, business developments, and public affairs.',
   },
   {
-    id: 'ch-ng-waptv',
-    name: 'Wap TV Nigeria (Wale Adenuga)',
-    logoUrl: 'https://i.imgur.com/Djng8pI.png',
-    streamUrl: 'https://newproxy3.vidivu.tv/waptv/index.m3u8',
+    id: 'ch-ng-fortis-tv',
+    name: 'Fortis TV Nigeria',
+    logoUrl: 'https://i.imgur.com/HoO9Urd.jpg',
+    streamUrl: 'https://stream.fortistv.com/hls/fortis-news/index.m3u8',
+    streamType: 'hls',
+    category: 'News',
+    country: 'Nigeria 🇳🇬',
+    currentProgram: 'African Current Affairs & Documentaries',
+    epgDescription: 'Independent Nigerian television broadcaster bringing contemporary news and cultural perspectives.',
+  },
+  {
+    id: 'ch-ng-rapid-tv',
+    name: 'Rapid TV Nigeria',
+    logoUrl: 'https://i.imgur.com/FkMNcj1.jpeg',
+    streamUrl: 'https://stream-hls.castr-cdn.com/6a05a899db0ebd344a759542/live_9655bc604f8211f19e748901a3f596d0/index.m3u8',
     streamType: 'hls',
     category: 'Entertainment',
     country: 'Nigeria 🇳🇬',
-    currentProgram: 'Papa Ajasco & Company, Akpan & Oduma',
-    epgDescription: 'Popular indigenous family entertainment network showcasing Papa Ajasco comedy, Nollywood drama, and Nigerian cultural shows.',
+    currentProgram: 'Rapid Afternoon Mix & Music Showcase',
+    epgDescription: 'Fast-paced Nigerian music, talk shows, and metropolitan entertainment.',
+  },
+  {
+    id: 'ch-ng-bcs-starcross',
+    name: 'BCS StarCross TV Nigeria',
+    logoUrl: 'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=128&q=80',
+    streamUrl: 'https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_001/Stream/playlist.m3u8',
+    streamType: 'hls',
+    category: 'Culture',
+    country: 'Nigeria 🇳🇬',
+    currentProgram: 'Cross River & Pan-African Broadcast',
+    epgDescription: 'Nigerian satellite television broadcasting community news, culture, and spiritual programs.',
+  },
+  {
+    id: 'ch-ng-don-de-dieu',
+    name: 'Don de Dieu TV (1080p)',
+    logoUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=128&q=80',
+    streamUrl: 'https://live.aloreisdigilab.com/master.m3u8',
+    streamType: 'hls',
+    category: 'Entertainment',
+    country: 'Nigeria 🇳🇬',
+    currentProgram: 'West African Lifestyle & Music',
+    epgDescription: 'High-definition West African lifestyle, music, and community television.',
+  },
+  {
+    id: 'ch-ng-nigbati',
+    name: 'Nigbati TV (Yoruba)',
+    logoUrl: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=128&q=80',
+    streamUrl: 'https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_023/Stream/playlist.m3u8',
+    streamType: 'hls',
+    category: 'Culture',
+    country: 'Nigeria 🇳🇬',
+    currentProgram: 'Yoruba Cinema & Cultural Heritage',
+    epgDescription: 'Indigenous Yoruba culture, folklore, language promotion, and traditional arts.',
+  },
+  {
+    id: 'ch-ng-qausain',
+    name: 'Qausain TV (Hausa)',
+    logoUrl: 'https://i.ibb.co/N70QyQ7/Qausain-TV-logo.png',
+    streamUrl: 'https://acasmedia3.acangroup.org/qausaintv/qausaintv_output/playlist.m3u8',
+    streamType: 'hls',
+    category: 'Culture',
+    country: 'Nigeria 🇳🇬',
+    currentProgram: 'Labaran Duniya & Kannywood Cinema',
+    epgDescription: 'Hausa language broadcasting covering Northern Nigeria, Niger, and West Africa.',
   },
   {
     id: 'ch-ng-soundcity',
@@ -362,80 +405,11 @@ export const GLOBAL_STARTER_CHANNELS: ChannelItem[] = [
     epgDescription: 'Pan-African music and lifestyle channel delivering non-stop music videos, artist interviews, and awards.',
   },
   {
-    id: 'ch-ng-silverbird',
-    name: 'Silverbird News 24',
-    logoUrl: 'https://i.imgur.com/9jcV9oG.png',
-    streamUrl: 'https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_029/Stream/playlist.m3u8',
-    category: 'News',
-    country: 'Nigeria 🇳🇬',
-    currentProgram: 'Silverbird Live Bulletin & Business Today',
-    epgDescription: 'Premier Nigerian 24-hour national and African international news network.',
-  },
-  {
-    id: 'ch-ng-nta-intl',
-    name: 'NTA International News 24',
-    logoUrl: 'https://i.imgur.com/mN8j8CR.png',
-    streamUrl: 'https://api.visionip.tv/live/ASHTTP/visiontvuk-entertainment-ntai-hsslive-25f-4x3-MB/playlist.m3u8',
-    category: 'News',
-    country: 'Nigeria 🇳🇬',
-    currentProgram: 'Network News at 9 & Federal Perspectives',
-    epgDescription: 'Official Nigerian national broadcaster delivering nationwide news, culture, government policy, and traditional heritage.',
-  },
-  {
-    id: 'ch-ng-teleregency',
-    name: 'Tele Regency TRTV',
-    logoUrl: 'https://teleregency.tv/logo-white.png',
-    streamUrl: 'https://streams.playtv.com.ng/Tele-Regency_TRTV/index.m3u8',
-    category: 'News',
-    country: 'Nigeria 🇳🇬',
-    currentProgram: 'National Headlines & African Horizons',
-    epgDescription: 'Comprehensive nationwide news, business developments, and public affairs.',
-  },
-  {
-    id: 'ch-ng-fortis-tv',
-    name: 'Fortis TV Nigeria',
-    logoUrl: 'https://i.imgur.com/HoO9Urd.jpg',
-    streamUrl: 'https://stream.fortistv.com/hls/fortis-news/index.m3u8',
-    category: 'General',
-    country: 'Nigeria 🇳🇬',
-    currentProgram: 'African Current Affairs & Documentaries',
-    epgDescription: 'Independent television broadcaster bringing contemporary news and cultural perspectives.',
-  },
-  {
-    id: 'ch-ng-rapid-tv',
-    name: 'Rapid TV Nigeria',
-    logoUrl: 'https://i.imgur.com/FkMNcj1.jpeg',
-    streamUrl: 'https://stream-hls.castr-cdn.com/6a05a899db0ebd344a759542/live_9655bc604f8211f19e748901a3f596d0/index.m3u8',
-    category: 'General',
-    country: 'Nigeria 🇳🇬',
-    currentProgram: 'Rapid Afternoon Mix & Music Showcase',
-    epgDescription: 'Fast-paced music, talk shows, and metropolitan news coverage.',
-  },
-  {
-    id: 'ch-ng-nigbati',
-    name: 'Nigbati TV (Yoruba)',
-    logoUrl: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=128&q=80',
-    streamUrl: 'https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_023/Stream/playlist.m3u8',
-    category: 'Culture',
-    country: 'Nigeria 🇳🇬',
-    currentProgram: 'Asewo To Re Mecca & Yoruba Cultural Heritage',
-    epgDescription: 'Indigenous Yoruba culture, folklore, language promotion, and traditional arts.',
-  },
-  {
-    id: 'ch-ng-qausain',
-    name: 'Qausain TV (Hausa)',
-    logoUrl: 'https://i.ibb.co/N70QyQ7/Qausain-TV-logo.png',
-    streamUrl: 'https://acasmedia3.acangroup.org/qausaintv/qausaintv_output/playlist.m3u8',
-    category: 'Culture',
-    country: 'Nigeria 🇳🇬',
-    currentProgram: 'Labaran Duniya & Kannywood Cinema',
-    epgDescription: 'Hausa language broadcasting covering Northern Nigeria, Niger, and West Africa.',
-  },
-  {
     id: 'ch-ng-acnn',
     name: 'ACNN TV Nigeria',
     logoUrl: 'https://i.imgur.com/91JLpxr.png',
     streamUrl: 'https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_014/Stream/playlist.m3u8',
+    streamType: 'hls',
     category: 'Religious',
     country: 'Nigeria 🇳🇬',
     currentProgram: 'Anglican Worldwide Service & Choral Praise',
@@ -446,20 +420,134 @@ export const GLOBAL_STARTER_CHANNELS: ChannelItem[] = [
     name: 'LoveworldSAT Nigeria',
     logoUrl: 'https://i.imgur.com/Fg65XCS.png',
     streamUrl: 'https://cdnstack.internetmultimediaonline.org/lwsat/lwsat.stream/index.m3u8',
+    streamType: 'hls',
     category: 'Religious',
     country: 'Nigeria 🇳🇬',
     currentProgram: 'Your Loveworld Specials & Global Prayer',
     epgDescription: 'Global satellite television network delivering Christian programming and youth ministry.',
   },
   {
-    id: 'ch-ng-hmtv',
-    name: 'HMTV Nigeria',
-    logoUrl: 'https://watchhmtv.com/hmtv_logo.svg',
-    streamUrl: 'https://customer-yzxu6n447dx2x45h.cloudflarestream.com/f255a1e5ef17a8277e15e5f409951e98/manifest/video.m3u8',
-    category: 'Music',
+    id: 'ch-ng-coza-tv',
+    name: 'COZA TV Abuja',
+    logoUrl: 'https://images.unsplash.com/photo-1514539079130-25950c84af65?auto=format&fit=crop&w=128&q=80',
+    streamUrl: 'https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_019/Stream/playlist.m3u8',
+    streamType: 'hls',
+    category: 'Religious',
     country: 'Nigeria 🇳🇬',
-    currentProgram: 'Afrobeats Non-Stop & Top 20 Hits',
-    epgDescription: 'Non-stop Afrobeats music videos, chart-toppers, and artist spotlight from Lagos.',
+    currentProgram: 'Abuja Live Worship & Word',
+    epgDescription: '24/7 faith, worship, and inspirational broadcasts from Abuja, Nigeria.',
+  },
+  {
+    id: 'ch-ng-salvation-tv',
+    name: 'Salvation TV Nigeria',
+    logoUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=128&q=80',
+    streamUrl: 'https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_017/Stream/playlist.m3u8',
+    streamType: 'hls',
+    category: 'Religious',
+    country: 'Nigeria 🇳🇬',
+    currentProgram: 'Gospel & Family Inspirations',
+    epgDescription: 'Nigerian gospel television featuring sermons, choral music, and family programs.',
+  },
+  {
+    id: 'ch-ng-chosen-tv',
+    name: 'Chosen TV English Nigeria',
+    logoUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=128&q=80',
+    streamUrl: 'https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_024/Stream/playlist.m3u8',
+    streamType: 'hls',
+    category: 'Religious',
+    country: 'Nigeria 🇳🇬',
+    currentProgram: 'Revival Hour & Testimonies',
+    epgDescription: 'Live revival crusades, prayers, and gospel programming from Lagos, Nigeria.',
+  },
+  {
+    id: 'ch-ng-synagogue-tv',
+    name: 'Emmanuel / Synagogue TV Nigeria',
+    logoUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=128&q=80',
+    streamUrl: 'https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_038/Stream/playlist.m3u8',
+    streamType: 'hls',
+    category: 'Religious',
+    country: 'Nigeria 🇳🇬',
+    currentProgram: 'Lagos Live Service & Humanitarian Outreach',
+    epgDescription: '24-hour Christian broadcasting and humanitarian outreach from Lagos.',
+  },
+  {
+    id: 'ch-ng-sunna-tv',
+    name: 'Sunna TV Nigeria',
+    logoUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=128&q=80',
+    streamUrl: 'https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_015/Stream/playlist.m3u8',
+    streamType: 'hls',
+    category: 'Religious',
+    country: 'Nigeria 🇳🇬',
+    currentProgram: 'Islamic Teachings & Recitations',
+    epgDescription: 'Nigerian Islamic television broadcasting teachings, Quranic recitations, and community news.',
+  },
+
+  // --- AFRICAN & GLOBAL SPORTS, MOVIES & NEWS (Verified CORS:*) ---
+  {
+    id: 'ch-gh-tv3',
+    name: 'TV3 Ghana HD (1080p)',
+    logoUrl: 'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=128&q=80',
+    streamUrl: 'https://cdn.adesaplus.com/TV3/index.m3u8',
+    streamType: 'hls',
+    category: 'Entertainment',
+    country: 'Ghana 🇬🇭',
+    currentProgram: 'News 360 & West African Entertainment',
+    epgDescription: 'Ghana flagship 1080p television network featuring news, drama, and entertainment.',
+  },
+  {
+    id: 'ch-za-ln24',
+    name: 'LN24SA News (1080p)',
+    logoUrl: 'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=128&q=80',
+    streamUrl: 'https://cdnstack.internetmultimediaonline.org/ln24/ln24.stream/playlist.m3u8',
+    streamType: 'hls',
+    category: 'News',
+    country: 'South Africa 🇿🇦',
+    currentProgram: '24/7 African & Global Business News',
+    epgDescription: 'High-definition 24-hour news network covering South Africa and the African continent.',
+  },
+  {
+    id: 'ch-as3-sports',
+    name: 'AS3 Sport TV (1080p)',
+    logoUrl: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=128&q=80',
+    streamUrl: 'https://streamtv.as3sport.online:3394/hybrid/play.m3u8',
+    streamType: 'hls',
+    category: 'Sports',
+    country: 'Sports ⚽',
+    currentProgram: 'Live Football, Athletics & Sports Highlights',
+    epgDescription: '24/7 HD sports broadcasting covering football, combat sports, and athletic events.',
+  },
+  {
+    id: 'ch-30a-golf',
+    name: '30A Golf & Sports Kingdom',
+    logoUrl: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=128&q=80',
+    streamUrl: 'https://30a-tv.com/feeds/vidaa/golf.m3u8',
+    streamType: 'hls',
+    category: 'Sports',
+    country: 'Sports ⚽',
+    currentProgram: 'Pro Tour Highlights & Championships',
+    epgDescription: 'HD golf tournaments, pro clinics, and international sports documentaries.',
+  },
+  {
+    id: 'ch-24h-movies',
+    name: '24 Hour Free Movies HD',
+    logoUrl: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=128&q=80',
+    streamUrl: 'https://d1j2u714xk898n.cloudfront.net/scheduler/scheduleMaster/145.m3u8',
+    streamType: 'hls',
+    category: 'Movies',
+    country: 'USA 🇺🇸',
+    currentProgram: 'Non-Stop Action, Drama & Thrillers',
+    epgDescription: 'Continuous 24/7 HD feature films across action, drama, comedy, and sci-fi.',
+  },
+  {
+    id: 'ch-30a-movies',
+    name: '30A Classic Cinema HD',
+    logoUrl: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=128&q=80',
+    streamUrl: 'https://30a-tv.com/feeds/pzaz/30atvmovies.m3u8',
+    streamType: 'hls',
+    category: 'Movies',
+    country: 'USA 🇺🇸',
+    currentProgram: 'Hollywood & Indie Feature Films',
+    epgDescription: 'Curated classic and independent cinema streaming 24/7 in HD.',
   },
 
   // --- GLOBAL & US/UK CHANNELS ---
@@ -566,7 +654,7 @@ export const GLOBAL_STARTER_CHANNELS: ChannelItem[] = [
 ];
 
 export const worldTvService = {
-  // Fetch channels for a specific country with local cache fallback for low connectivity
+  // Fetch channels for a specific country with HTTPS-first sorting & local cache fallback
   async fetchCountryChannels(countryCode: string): Promise<ChannelItem[]> {
     const country = WORLD_COUNTRIES.find((c) => c.code === countryCode) || WORLD_COUNTRIES[0];
     
@@ -574,12 +662,19 @@ export const worldTvService = {
     const cached = storageService.getCachedPlaylist(country.playlistUrl);
 
     try {
-      const res = await fetch(country.playlistUrl, { signal: AbortSignal.timeout(6000) });
+      const res = await fetch(country.playlistUrl, { signal: AbortSignal.timeout(12000) });
       if (!res.ok) throw new Error(`HTTP error ${res.status}`);
       const text = await res.text();
       const channels = parseM3UPlaylist(text);
 
-      const enhanced = channels.slice(0, 80).map((ch) => ({
+      // Prioritize HTTPS & YouTube streams first so HTTPS browsers don't hit Mixed Content errors
+      const sorted = [...channels].sort((a, b) => {
+        const aHttps = a.streamUrl.startsWith('https://') ? 0 : 1;
+        const bHttps = b.streamUrl.startsWith('https://') ? 0 : 1;
+        return aHttps - bHttps;
+      });
+
+      const enhanced = sorted.slice(0, 100).map((ch) => ({
         ...ch,
         country: `${country.name} ${country.flag}`,
       }));
@@ -596,7 +691,7 @@ export const worldTvService = {
     }
   },
 
-  // Fetch channels from IPTV-org or Free-TV with local cache fallback
+  // Fetch channels from IPTV-org or Free-TV with HTTPS-first sorting & local cache fallback
   async fetchDirectoryPlaylist(directoryId: string): Promise<ChannelItem[]> {
     const dir = IPTV_ORG_DIRECTORIES.find((d) => d.id === directoryId);
     if (!dir) return [];
@@ -604,12 +699,18 @@ export const worldTvService = {
     const cached = storageService.getCachedPlaylist(dir.playlistUrl);
 
     try {
-      const res = await fetch(dir.playlistUrl, { signal: AbortSignal.timeout(7000) });
+      const res = await fetch(dir.playlistUrl, { signal: AbortSignal.timeout(12000) });
       if (!res.ok) throw new Error(`HTTP error ${res.status}`);
       const text = await res.text();
       const channels = parseM3UPlaylist(text);
 
-      const enhanced = channels.slice(0, 100).map((ch) => ({
+      const sorted = [...channels].sort((a, b) => {
+        const aHttps = a.streamUrl.startsWith('https://') ? 0 : 1;
+        const bHttps = b.streamUrl.startsWith('https://') ? 0 : 1;
+        return aHttps - bHttps;
+      });
+
+      const enhanced = sorted.slice(0, 120).map((ch) => ({
         ...ch,
         country: `${dir.name} ${dir.icon}`,
       }));
