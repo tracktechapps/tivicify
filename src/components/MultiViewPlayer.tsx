@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { ChannelItem, MediaItem } from '../types';
 import { storageService } from '../services/storageService';
+import { detectStreamType } from '../services/iptvParser';
 
 interface MultiViewPlayerProps {
   channels: ChannelItem[];
@@ -72,9 +73,11 @@ export const MultiViewPlayer: React.FC<MultiViewPlayerProps> = ({
     return defaults;
   });
 
-  // Track video elements refs
+  // Track video elements refs and loaded URLs per slot
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([null, null, null, null]);
   const hlsRefs = useRef<(Hls | null)[]>([null, null, null, null]);
+  const loadedUrlsRef = useRef<(string | null)[]>([null, null, null, null]);
+  const [slotErrors, setSlotErrors] = useState<boolean[]>([false, false, false, false]);
 
   // Handle slot channel selection
   const handleSelectChannelForSlot = (slotIndex: number, channel: ChannelItem) => {
@@ -86,52 +89,109 @@ export const MultiViewPlayer: React.FC<MultiViewPlayerProps> = ({
     setPickerSlotIndex(null);
   };
 
-  // Setup HLS for each slot
-  const setupStreamForSlot = (index: number) => {
+  // Setup HLS for each slot independently (only reloads changed slots)
+  const setupStreamForSlot = (index: number, forceReload = false) => {
     const video = videoRefs.current[index];
     const channel = slots[index];
     if (!video || !channel) return;
 
-    if (hlsRefs.current[index]) {
-      hlsRefs.current[index]?.destroy();
-      hlsRefs.current[index] = null;
+    const candidates = [channel.streamUrl, ...(channel.backupStreamUrls || [])].filter(Boolean);
+    const primaryUrl = candidates[0];
+
+    if (!forceReload && loadedUrlsRef.current[index] === primaryUrl) {
+      video.muted = isMutedAll || activeAudioIndex !== index;
+      return;
     }
 
-    const streamUrl = channel.streamUrl;
-    const isHls = streamUrl.includes('.m3u8') || streamUrl.includes('cmaf');
+    loadedUrlsRef.current[index] = primaryUrl;
+    setSlotErrors((prev) => {
+      const next = [...prev];
+      next[index] = false;
+      return next;
+    });
 
-    if (Hls.isSupported() && isHls) {
-      const hls = new Hls({
-        enableWorker: true,
-        lowLatencyMode: false,
-        backBufferLength: 30,
-        maxBufferLength: 30,
-      });
+    const loadCandidate = (candidateIdx: number) => {
+      const streamUrl = candidates[candidateIdx];
+      if (!streamUrl || !videoRefs.current[index]) {
+        setSlotErrors((prev) => {
+          const next = [...prev];
+          next[index] = true;
+          return next;
+        });
+        return;
+      }
 
-      hls.loadSource(streamUrl);
-      hls.attachMedia(video);
+      if (hlsRefs.current[index]) {
+        hlsRefs.current[index]?.destroy();
+        hlsRefs.current[index] = null;
+      }
 
-      hls.on(Hls.Events.MANIFEST_PARSED, () => {
-        video.play().catch(() => {});
-      });
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
 
-      hls.on(Hls.Events.ERROR, (_, data) => {
-        if (data.fatal) {
-          if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
-            hls.startLoad();
-          } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
-            hls.recoverMediaError();
-          }
+      const streamType = channel.streamType || detectStreamType(streamUrl);
+      if (streamType === 'embed') {
+        // Embed URLs cannot play inside a <video> tag; try backup HLS if available
+        if (candidateIdx + 1 < candidates.length) {
+          loadCandidate(candidateIdx + 1);
+        } else {
+          setSlotErrors((prev) => {
+            const next = [...prev];
+            next[index] = true;
+            return next;
+          });
         }
-      });
+        return;
+      }
 
-      hlsRefs.current[index] = hls;
-    } else if (video.canPlayType('application/vnd.apple.mpegurl') || !isHls) {
-      video.src = streamUrl;
-      video.play().catch(() => {});
-    }
+      const isHls = streamUrl.toLowerCase().includes('.m3u8') || streamType === 'hls';
 
-    video.muted = isMutedAll || activeAudioIndex !== index;
+      if (Hls.isSupported() && isHls) {
+        let retries = 0;
+        const hls = new Hls({
+          enableWorker: true,
+          lowLatencyMode: false,
+          backBufferLength: 30,
+          maxBufferLength: 30,
+          fragLoadingMaxRetry: 3,
+          manifestLoadingMaxRetry: 3,
+        });
+
+        hls.loadSource(streamUrl);
+        hls.attachMedia(video);
+
+        hls.on(Hls.Events.MANIFEST_PARSED, () => {
+          video.play().catch(() => {});
+        });
+
+        hls.on(Hls.Events.ERROR, (_, data) => {
+          if (data.fatal) {
+            if (data.type === Hls.ErrorTypes.NETWORK_ERROR && retries < 2) {
+              retries++;
+              hls.startLoad();
+            } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR && retries < 2) {
+              retries++;
+              hls.recoverMediaError();
+            } else {
+              hls.destroy();
+              hlsRefs.current[index] = null;
+              loadCandidate(candidateIdx + 1);
+            }
+          }
+        });
+
+        hlsRefs.current[index] = hls;
+      } else if (video.canPlayType('application/vnd.apple.mpegurl') || !isHls) {
+        video.src = streamUrl;
+        video.onerror = () => loadCandidate(candidateIdx + 1);
+        video.play().catch(() => {});
+      }
+
+      video.muted = isMutedAll || activeAudioIndex !== index;
+    };
+
+    loadCandidate(0);
   };
 
   // Re-sync streams when slots or layout change
@@ -140,12 +200,24 @@ export const MultiViewPlayer: React.FC<MultiViewPlayerProps> = ({
     for (let i = 0; i < count; i++) {
       setupStreamForSlot(i);
     }
+    // Destroy unused slots when switching to dual
+    if (layout === 'dual') {
+      for (let i = 2; i < 4; i++) {
+        hlsRefs.current[i]?.destroy();
+        hlsRefs.current[i] = null;
+        loadedUrlsRef.current[i] = null;
+      }
+    }
+  }, [slots, layout, primaryFocusIndex]);
 
+  // Cleanup all HLS instances on unmount
+  useEffect(() => {
     return () => {
       hlsRefs.current.forEach((hls) => hls?.destroy());
       hlsRefs.current = [null, null, null, null];
+      loadedUrlsRef.current = [null, null, null, null];
     };
-  }, [slots, layout]);
+  }, []);
 
   // Audio focus switching effect
   useEffect(() => {
@@ -218,7 +290,8 @@ export const MultiViewPlayer: React.FC<MultiViewPlayerProps> = ({
       posterUrl: ch.logoUrl || 'https://images.unsplash.com/photo-1593784991095-a205069470b6?w=600&auto=format&fit=crop&q=80',
       backdropUrl: ch.logoUrl || 'https://images.unsplash.com/photo-1593784991095-a205069470b6?w=1200&auto=format&fit=crop&q=80',
       streamUrl: ch.streamUrl,
-      streamType: 'hls',
+      backupStreamUrls: ch.backupStreamUrls,
+      streamType: ch.streamType || detectStreamType(ch.streamUrl),
       year: new Date().getFullYear(),
     };
     onMaximizeChannel(media);

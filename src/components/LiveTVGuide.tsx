@@ -20,6 +20,7 @@ import {
 import { ChannelItem, MediaItem } from '../types';
 import { WORLD_COUNTRIES, IPTV_ORG_DIRECTORIES, worldTvService } from '../services/worldTvService';
 import { epgService } from '../services/epgService';
+import { detectStreamType } from '../services/iptvParser';
 
 interface LiveTVGuideProps {
   channels: ChannelItem[];
@@ -154,7 +155,8 @@ export const LiveTVGuide: React.FC<LiveTVGuideProps> = ({
       posterUrl: channel.logoUrl || 'https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=500&q=80',
       backdropUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1920&q=80',
       streamUrl: channel.streamUrl,
-      streamType: 'hls',
+      backupStreamUrls: channel.backupStreamUrls,
+      streamType: channel.streamType || detectStreamType(channel.streamUrl),
       year: new Date().getFullYear(),
       duration: 'Live',
       rating: 'Live',

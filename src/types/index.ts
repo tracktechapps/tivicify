@@ -20,6 +20,7 @@ export interface MediaItem {
   posterUrl: string;
   backdropUrl: string;
   streamUrl: string;
+  backupStreamUrls?: string[];
   streamType: 'hls' | 'mp4' | 'embed';
   year: number;
   duration?: string;
@@ -38,6 +39,8 @@ export interface ChannelItem {
   name: string;
   logoUrl?: string;
   streamUrl: string;
+  backupStreamUrls?: string[];
+  streamType?: 'hls' | 'mp4' | 'embed';
   category: string;
   country?: string;
   currentProgram?: string;

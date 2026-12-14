@@ -438,8 +438,19 @@ export function App() {
             onOpenMultiView={() => setCurrentTab('multiview')}
             onChannelsPopulated={(newChannels) => {
               const combined = [...customChannels];
+              const existingUrls = new Set([
+                ...CURATED_CHANNELS.map((c) => c.streamUrl.trim()),
+                ...customChannels.map((c) => c.streamUrl.trim()),
+              ]);
+              const existingIds = new Set([
+                ...CURATED_CHANNELS.map((c) => c.id),
+                ...customChannels.map((c) => c.id),
+              ]);
               newChannels.forEach((nc) => {
-                if (!combined.some((c) => c.streamUrl === nc.streamUrl)) {
+                const urlKey = nc.streamUrl.trim();
+                if (!existingUrls.has(urlKey) && !existingIds.has(nc.id)) {
+                  existingUrls.add(urlKey);
+                  existingIds.add(nc.id);
                   combined.push(nc);
                 }
               });
@@ -651,6 +662,7 @@ export function App() {
       {/* Video Player Modal */}
       {activeMedia && !isMiniPlayer && (
         <VideoPlayer
+          key={`${activeMedia.id}-${activeMedia.streamUrl}`}
           media={activeMedia}
           onClose={() => {
             setActiveMedia(null);
@@ -659,7 +671,7 @@ export function App() {
           }}
           onPlayNext={handlePlayNext}
           onMinimize={() => setIsMiniPlayer(true)}
-          liveChannels={CURATED_CHANNELS}
+          liveChannels={[...CURATED_CHANNELS, ...customChannels]}
           onSwitchChannel={(item) => setActiveMedia(item)}
           onOpenSubscription={() => setSubscriptionOpen(true)}
         />

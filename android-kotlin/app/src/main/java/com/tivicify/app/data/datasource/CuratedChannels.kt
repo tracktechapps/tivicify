@@ -4,16 +4,16 @@ import com.tivicify.app.data.model.ChannelItem
 
 object CuratedChannels {
     val channels: List<ChannelItem> = listOf(
-        // --- NIGERIAN & AFRICAN PREMIUM LIVE TV ---
+        // --- NIGERIAN & AFRICAN VERIFIED LIVE TV ---
         ChannelItem(
-            id = "ch-ng-arise-news",
-            name = "Arise News HD",
-            logoUrl = "https://upload.wikimedia.org/wikipedia/commons/e/e4/Arise_News_logo.png",
-            streamUrl = "https://live20.bozztv.com/dvrfl06/astv/astv-arise/index.m3u8",
+            id = "ch-ng-news-central",
+            name = "News Central HD",
+            logoUrl = "https://i.imgur.com/1oSxhmp.png",
+            streamUrl = "https://wf.newscentral.ng:8443/hls/stream.m3u8",
             category = "News",
             country = "Nigeria 🇳🇬",
-            currentProgram = "The Morning Show with Reuben Abati",
-            epgDescription = "Premier international news broadcasting live from Lagos, Abuja, London and New York with in-depth African analysis.",
+            currentProgram = "News Central Live & African Perspectives",
+            epgDescription = "24/7 pan-African news network broadcasting live from Lagos with breaking Nigerian and continental headlines.",
             channelNumber = 101
         ),
         ChannelItem(
@@ -28,6 +28,17 @@ object CuratedChannels {
             channelNumber = 102
         ),
         ChannelItem(
+            id = "ch-ng-arise-news",
+            name = "Arise News HD",
+            logoUrl = "https://upload.wikimedia.org/wikipedia/commons/e/e4/Arise_News_logo.png",
+            streamUrl = "https://live20.bozztv.com/dvrfl06/astv/astv-arise/index.m3u8",
+            category = "News",
+            country = "Nigeria 🇳🇬",
+            currentProgram = "The Morning Show with Reuben Abati",
+            epgDescription = "Premier international news broadcasting live from Lagos, Abuja, London and New York with in-depth African analysis.",
+            channelNumber = 103
+        ),
+        ChannelItem(
             id = "ch-ng-channels-tv",
             name = "Channels TV HD",
             logoUrl = "https://upload.wikimedia.org/wikipedia/en/7/76/Channels_TV.jpg",
@@ -36,7 +47,7 @@ object CuratedChannels {
             country = "Nigeria 🇳🇬",
             currentProgram = "Politics Today & News at 10",
             epgDescription = "Multi-award-winning 24/7 Nigerian news station providing balanced national reporting and investigative journalism.",
-            channelNumber = 103
+            channelNumber = 104
         ),
         ChannelItem(
             id = "ch-ng-tvc-news",
@@ -47,18 +58,18 @@ object CuratedChannels {
             country = "Nigeria 🇳🇬",
             currentProgram = "TVC Breakfast & Journalists' Hangout",
             epgDescription = "Live 24-hour Nigerian and African news, breaking headlines, business, and investigative reporting from Lagos.",
-            channelNumber = 104
+            channelNumber = 105
         ),
         ChannelItem(
-            id = "ch-ng-ontv",
-            name = "ONTV Nigeria",
-            logoUrl = "https://i.imgur.com/fKtPcT4.png",
-            streamUrl = "https://cs2.push2stream.com/SOUNDCITY/playlist.m3u8",
+            id = "ch-ng-wazobia-max",
+            name = "Wazobia Max TV Nigeria",
+            logoUrl = "https://i.imgur.com/sEnLR0B.jpeg",
+            streamUrl = "https://wazobia.live:8333/channel/wmax.m3u8",
             category = "Entertainment",
             country = "Nigeria 🇳🇬",
-            currentProgram = "ONTV Drive & Lagos Lifestyle",
-            epgDescription = "Leading terrestrial and cable entertainment channel featuring daily soaps, movies, music, fashion, and urban lifestyle.",
-            channelNumber = 105
+            currentProgram = "Pidgin Comedy, Talk & Nollywood",
+            epgDescription = "Nigeria's #1 Pidgin English television network delivering entertainment, comedy, music, and lifestyle.",
+            channelNumber = 106
         ),
         ChannelItem(
             id = "ch-ng-rave-tv",
@@ -69,29 +80,41 @@ object CuratedChannels {
             country = "Nigeria 🇳🇬",
             currentProgram = "City Pulse Lagos & Youth Culture",
             epgDescription = "Interactive, youth-oriented entertainment and lifestyle television station.",
-            channelNumber = 106
+            channelNumber = 107
         ),
         ChannelItem(
-            id = "ch-ng-africa-magic",
-            name = "Africa Magic Showcase & Nollywood HD",
+            id = "ch-ng-itage-tv",
+            name = "Itage TV Nigeria",
             logoUrl = "https://i.imgur.com/ojLIfkt.jpeg",
             streamUrl = "https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_011/Stream/playlist.m3u8",
             category = "Movies",
             country = "Nigeria 🇳🇬",
-            currentProgram = "Nollywood Blockbusters, Drama & Tinsel",
-            epgDescription = "The home of African storytelling, celebrated Nollywood cinematic movies, romantic dramas, comedies and gripping African series.",
-            channelNumber = 107
+            currentProgram = "African Cinema, Drama & Culture",
+            epgDescription = "Nigerian entertainment television showcasing Nollywood storytelling, dramas, and cultural programming.",
+            channelNumber = 108
         ),
         ChannelItem(
-            id = "ch-supersport-sports",
-            name = "SuperSport Sports Zone & Football Live",
-            logoUrl = "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=128&q=80",
+            id = "ch-ng-superscreen",
+            name = "Superscreen TV Lagos",
+            logoUrl = "https://i.imgur.com/DuhRy48.png",
+            streamUrl = "https://video1.getstreamhosting.com:1936/8398/8398/playlist.m3u8",
+            category = "Entertainment",
+            country = "Nigeria 🇳🇬",
+            currentProgram = "Lagos Live & Family Shows",
+            epgDescription = "Independent Nigerian family television network featuring drama, talk shows, and music.",
+            channelNumber = 109
+        ),
+        ChannelItem(
+            id = "ch-redbull-tv",
+            name = "Red Bull Action TV",
+            logoUrl = "https://upload.wikimedia.org/wikipedia/en/f/f5/RedBullTVLogo.svg",
             streamUrl = "https://amg01076-redbull-redbulltv-samsungau-440ba.amagi.tv/playlist/amg01076-redbull-redbulltv-samsungau/playlist.m3u8",
+            backupStreamUrls = listOf("https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8"),
             category = "Sports",
             country = "Sports ⚽",
-            currentProgram = "Premier Football Matchday & World Sports Live",
-            epgDescription = "24/7 sports action: international football tournaments, athletics, extreme sports, highlights and championship analysis.",
-            channelNumber = 108
+            currentProgram = "Extreme Sports & Championship Live",
+            epgDescription = "24/7 extreme sports action: international motorsport, cliff diving, surfing, and championship highlights.",
+            channelNumber = 110
         ),
         ChannelItem(
             id = "ch-fifa-sports",
@@ -102,7 +125,7 @@ object CuratedChannels {
             country = "Sports ⚽",
             currentProgram = "World Cup Rewind & International Live Matches",
             epgDescription = "Official FIFA channel streaming world championship football archives, live domestic league matches, and player documentaries.",
-            channelNumber = 109
+            channelNumber = 111
         ),
         ChannelItem(
             id = "ch-ng-waptv",
@@ -113,7 +136,7 @@ object CuratedChannels {
             country = "Nigeria 🇳🇬",
             currentProgram = "Papa Ajasco & Company, Akpan & Oduma",
             epgDescription = "Popular indigenous family entertainment network showcasing Papa Ajasco comedy, Nollywood drama, and Nigerian cultural shows.",
-            channelNumber = 110
+            channelNumber = 112
         ),
         ChannelItem(
             id = "ch-ng-soundcity",
@@ -124,29 +147,29 @@ object CuratedChannels {
             country = "Nigeria 🇳🇬",
             currentProgram = "Top 10 Nigeria Countdown & Afrobeats 24/7",
             epgDescription = "Pan-African music and lifestyle channel delivering non-stop music videos, artist interviews, and awards.",
-            channelNumber = 111
-        ),
-        ChannelItem(
-            id = "ch-ng-silverbird",
-            name = "Silverbird News 24",
-            logoUrl = "https://i.imgur.com/9jcV9oG.png",
-            streamUrl = "https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_029/Stream/playlist.m3u8",
-            category = "News",
-            country = "Nigeria 🇳🇬",
-            currentProgram = "Silverbird Live Bulletin & Business Today",
-            epgDescription = "Premier Nigerian 24-hour national and African international news network.",
-            channelNumber = 112
-        ),
-        ChannelItem(
-            id = "ch-ng-nta-intl",
-            name = "NTA International News 24",
-            logoUrl = "https://i.imgur.com/mN8j8CR.png",
-            streamUrl = "https://api.visionip.tv/live/ASHTTP/visiontvuk-entertainment-ntai-hsslive-25f-4x3-MB/playlist.m3u8",
-            category = "News",
-            country = "Nigeria 🇳🇬",
-            currentProgram = "Network News at 9 & Federal Perspectives",
-            epgDescription = "Official Nigerian national broadcaster delivering nationwide news, culture, government policy, and traditional heritage.",
             channelNumber = 113
+        ),
+        ChannelItem(
+            id = "ch-ng-advocate",
+            name = "Advocate Broadcasting Network",
+            logoUrl = "https://i.imgur.com/eZrhTam.png",
+            streamUrl = "https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_045/Stream/playlist.m3u8",
+            category = "News",
+            country = "Nigeria 🇳🇬",
+            currentProgram = "National Affairs & Commentary",
+            epgDescription = "Nigerian news, current affairs, and community broadcasting network.",
+            channelNumber = 114
+        ),
+        ChannelItem(
+            id = "ch-ng-loveworldsat",
+            name = "LoveworldSAT Nigeria",
+            logoUrl = "https://i.imgur.com/Fg65XCS.png",
+            streamUrl = "https://cdnstack.internetmultimediaonline.org/lwsat/lwsat.stream/index.m3u8",
+            category = "Religious",
+            country = "Nigeria 🇳🇬",
+            currentProgram = "Your Loveworld Specials & Global Prayer",
+            epgDescription = "Global satellite television network delivering Christian programming and youth ministry.",
+            channelNumber = 115
         ),
 
         // --- KID ZONE & CARTOONS ---

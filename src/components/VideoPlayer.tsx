@@ -37,6 +37,7 @@ import { SleepTimerModal } from './SleepTimerModal';
 import { ChannelSurferDrawer } from './ChannelSurferDrawer';
 import { unityAdsService } from '../services/unityAdsService';
 import { UnityAdOverlay } from './UnityAdOverlay';
+import { detectStreamType, normalizeEmbedUrl } from '../services/iptvParser';
 
 interface VideoPlayerProps {
   media: MediaItem;
@@ -114,9 +115,32 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   const [recordNotice, setRecordNotice] = useState<string | null>(null);
   const [dataSaverMode, setDataSaverMode] = useState<boolean>(() => storageService.getSettings().lowBandwidthMode);
 
-  const hasTriedFallback = useRef(false);
+  // Per-channel stream failover state (only cycles mirrors belonging to THIS channel)
+  const streamCandidates = React.useMemo(() => {
+    const urls = [media.streamUrl, ...(media.backupStreamUrls || [])]
+      .map((u) => u?.trim())
+      .filter((u): u is string => Boolean(u));
+    return Array.from(new Set(urls));
+  }, [media.streamUrl, media.backupStreamUrls]);
+
+  const [activeUrlIndex, setActiveUrlIndex] = useState(0);
+  const [retryCount, setRetryCount] = useState(0);
+
+  useEffect(() => {
+    setActiveUrlIndex(0);
+    setRetryCount(0);
+  }, [media.id, media.streamUrl]);
+
+  const activeStreamUrl = streamCandidates[activeUrlIndex] || media.streamUrl;
+  const resolvedStreamType =
+    media.streamType === 'embed' || detectStreamType(activeStreamUrl) === 'embed'
+      ? 'embed'
+      : activeStreamUrl.toLowerCase().includes('.m3u8') || media.streamType === 'hls'
+      ? 'hls'
+      : 'mp4';
+
   const controlsTimeoutRef = useRef<number | null>(null);
-  const isLive = media.type === 'live' || media.streamUrl.includes('live') || duration === Infinity;
+  const isLive = media.type === 'live' || activeStreamUrl.toLowerCase().includes('live') || duration === Infinity;
 
   // Auto hide controls after 3.5 seconds
   const resetControlsTimeout = useCallback(() => {
@@ -159,6 +183,19 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     return () => clearInterval(interval);
   }, [sleepTimerMinutes]);
 
+  // Apply audio boost & night mode without reloading the stream
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || resolvedStreamType === 'embed') return;
+    try {
+      audioEnhancer.attachToVideo(video);
+      audioEnhancer.setGain(audioBoost);
+      audioEnhancer.setNightMode(nightModeAudio);
+    } catch {
+      // Ignore if browser restricts auto audio context
+    }
+  }, [audioBoost, nightModeAudio, resolvedStreamType]);
+
   // Handle HLS and Native video loading
   useEffect(() => {
     const video = videoRef.current;
@@ -168,48 +205,66 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     setError(null);
     setAvailableQualities([]);
     setCurrentQuality(-1);
-    hasTriedFallback.current = false;
+
+    // Clean up any previous HLS or video source
+    if (hlsRef.current) {
+      hlsRef.current.destroy();
+      hlsRef.current = null;
+    }
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
 
     // If stream is an embed or YouTube, bypass Hls.js
-    if (media.streamType === 'embed' || media.streamUrl.includes('youtube.com/embed') || media.streamUrl.includes('player.')) {
+    if (resolvedStreamType === 'embed') {
       setIsLoading(false);
       return;
     }
 
-    // Attach Web Audio enhancer
-    try {
-      audioEnhancer.attachToVideo(video);
-      audioEnhancer.setGain(audioBoost);
-      audioEnhancer.setNightMode(nightModeAudio);
-    } catch {
-      // Ignore if browser restricts auto audio context
-    }
+    const tryNextMirrorOrFail = (reason: string) => {
+      if (activeUrlIndex + 1 < streamCandidates.length) {
+        setRecordNotice('Switching to backup feed...');
+        setTimeout(() => setRecordNotice(null), 2500);
+        setActiveUrlIndex((prev) => prev + 1);
+      } else {
+        setIsLoading(false);
+        setError(reason);
+      }
+    };
 
-    const isHlsStream = media.streamUrl.endsWith('.m3u8') || media.streamType === 'hls';
+    // 14-second connection timeout so dead streams don't spin indefinitely
+    let hasLoaded = false;
+    const loadTimeout = window.setTimeout(() => {
+      if (!hasLoaded) {
+        tryNextMirrorOrFail(`${media.title} stream timed out or is currently offline.`);
+      }
+    }, 14000);
+
+    const isHlsStream = resolvedStreamType === 'hls';
 
     if (isHlsStream && Hls.isSupported()) {
-      if (hlsRef.current) {
-        hlsRef.current.destroy();
-      }
+      let networkRetries = 0;
+      let mediaRetries = 0;
 
       const hls = new Hls({
         enableWorker: true,
-        // In Data Saver or low connectivity, disable aggressive lowLatency which stalls easily
         lowLatencyMode: !dataSaverMode,
-        capLevelToPlayerSize: true, // Cap to player screen size, saving significant bandwidth on tablets & phones
+        capLevelToPlayerSize: true,
         maxBufferLength: dataSaverMode ? 25 : 60,
         maxMaxBufferLength: dataSaverMode ? 50 : 120,
         backBufferLength: dataSaverMode ? 20 : 60,
-        fragLoadingMaxRetry: 8,
-        manifestLoadingMaxRetry: 8,
-        levelLoadingMaxRetry: 8,
+        fragLoadingMaxRetry: 4,
+        manifestLoadingMaxRetry: 4,
+        levelLoadingMaxRetry: 4,
         fragLoadingRetryDelay: 800,
       });
 
-      hls.loadSource(media.streamUrl);
+      hls.loadSource(activeStreamUrl);
       hls.attachMedia(video);
 
       hls.on(Hls.Events.MANIFEST_PARSED, (_, data) => {
+        hasLoaded = true;
+        window.clearTimeout(loadTimeout);
         setIsLoading(false);
 
         if (data.levels && data.levels.length > 1) {
@@ -222,7 +277,6 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
           ];
           setAvailableQualities(qualities);
 
-          // If Data Saver is active, cap to <= 480p
           if (dataSaverMode) {
             const lowIdx = data.levels.findIndex((lvl) => (lvl.height || 0) <= 480 && (lvl.height || 0) > 0);
             hls.currentLevel = lowIdx !== -1 ? lowIdx : 0;
@@ -230,7 +284,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
           }
         }
 
-        if (!isLive) {
+        if (media.type !== 'live') {
           const savedTime = storageService.getProgress(media.id);
           if (savedTime > 5) {
             video.currentTime = savedTime;
@@ -252,30 +306,39 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
       hls.on(Hls.Events.ERROR, (_, data) => {
         if (data.fatal) {
-          switch (data.type) {
-            case Hls.ErrorTypes.NETWORK_ERROR:
-              hls.startLoad();
-              break;
-            case Hls.ErrorTypes.MEDIA_ERROR:
-              hls.recoverMediaError();
-              break;
-            default:
-              setError('Failed to load stream. The live broadcast or video file might be temporarily unreachable.');
-              setIsLoading(false);
-              hls.destroy();
-              break;
+          if (data.type === Hls.ErrorTypes.NETWORK_ERROR && networkRetries < 2) {
+            networkRetries++;
+            hls.startLoad();
+          } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR && mediaRetries < 2) {
+            mediaRetries++;
+            hls.recoverMediaError();
+          } else {
+            window.clearTimeout(loadTimeout);
+            hls.destroy();
+            hlsRef.current = null;
+            tryNextMirrorOrFail(`${media.title} broadcast is currently unreachable (CORS/network error or offline).`);
           }
         }
       });
 
       hlsRef.current = hls;
+
+      return () => {
+        window.clearTimeout(loadTimeout);
+        if (hlsRef.current) {
+          hlsRef.current.destroy();
+          hlsRef.current = null;
+        }
+      };
     } else {
-      video.src = media.streamUrl;
+      video.src = activeStreamUrl;
       video.load();
 
       const onLoadedMetadata = () => {
+        hasLoaded = true;
+        window.clearTimeout(loadTimeout);
         setIsLoading(false);
-        if (!isLive) {
+        if (media.type !== 'live') {
           const savedTime = storageService.getProgress(media.id);
           if (savedTime > 5) {
             video.currentTime = savedTime;
@@ -289,39 +352,20 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       };
 
       const onError = () => {
-        // Automatic resilient mirror switch
-        if (!hasTriedFallback.current) {
-          hasTriedFallback.current = true;
-          const mirrorUrl = media.type === 'animation'
-            ? 'https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4'
-            : media.streamUrl.endsWith('.m3u8')
-            ? 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'
-            : 'https://archive.org/download/Tears-of-Steel/tears_of_steel_720p.mp4';
-
-          video.src = mirrorUrl;
-          video.load();
-          return;
-        }
-        setIsLoading(false);
-        setError('Unable to load video stream. Please check network connectivity or stream URL.');
+        window.clearTimeout(loadTimeout);
+        tryNextMirrorOrFail(`Unable to load ${media.title}. The stream may be offline or unsupported in this browser.`);
       };
 
       video.addEventListener('loadedmetadata', onLoadedMetadata);
       video.addEventListener('error', onError);
 
       return () => {
+        window.clearTimeout(loadTimeout);
         video.removeEventListener('loadedmetadata', onLoadedMetadata);
         video.removeEventListener('error', onError);
       };
     }
-
-    return () => {
-      if (hlsRef.current) {
-        hlsRef.current.destroy();
-        hlsRef.current = null;
-      }
-    };
-  }, [media, isLive, audioBoost, nightModeAudio]);
+  }, [activeStreamUrl, resolvedStreamType, media.id, media.type, media.title, activeUrlIndex, streamCandidates.length, retryCount, dataSaverMode]);
 
   // Update buffer stats periodically
   useEffect(() => {
@@ -703,9 +747,10 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       className="fixed inset-0 z-50 bg-black flex items-center justify-center overflow-hidden select-none cursor-default"
     >
       {/* Video or Embed Iframe Element */}
-      {media.streamType === 'embed' || media.streamUrl.includes('youtube.com/embed') || media.streamUrl.includes('player.') ? (
+      {resolvedStreamType === 'embed' ? (
         <iframe
-          src={media.streamUrl}
+          key={activeStreamUrl}
+          src={normalizeEmbedUrl(activeStreamUrl)}
           title={media.title}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen
@@ -755,20 +800,26 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
           <AlertCircle className="w-16 h-16 text-rose-500 mb-4" />
           <h2 className="text-xl font-bold text-white mb-2">Stream Playback Notice</h2>
           <p className="text-sm text-gray-300 max-w-md mb-6">{error}</p>
-          <div className="flex space-x-3">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={() => {
                 setError(null);
                 setIsLoading(true);
-                if (videoRef.current) {
-                  videoRef.current.load();
-                  videoRef.current.play().catch(() => {});
-                }
+                setActiveUrlIndex(0);
+                setRetryCount((c) => c + 1);
               }}
               className="tv-focusable px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm"
             >
               Retry Stream
             </button>
+            {liveChannels.length > 0 && onSwitchChannel && (
+              <button
+                onClick={() => setShowChannelSurfer(true)}
+                className="tv-focusable px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-sm"
+              >
+                Switch Channel
+              </button>
+            )}
             <button
               onClick={onClose}
               className="tv-focusable px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-gray-300 font-semibold text-sm"

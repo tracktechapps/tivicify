@@ -79,7 +79,7 @@ fun PlayerScreen(
             channel = ch
             if (ch != null) {
                 tivicifyPlayer.initialize(isDataSaver)
-                tivicifyPlayer.playStream(ch.streamUrl)
+                tivicifyPlayer.playStream(ch.streamUrl, ch.backupStreamUrls)
             }
         } else {
             val media = mediaRepository.getById(itemId)

@@ -29,6 +29,9 @@ class TivicifyPlayer(private val context: Context) {
     var exoPlayer: ExoPlayer? = null
         private set
 
+    private var candidateUrls: List<String> = emptyList()
+    private var currentCandidateIndex = 0
+
     fun initialize(isDataSaver: Boolean = false) {
         if (exoPlayer != null) return
 
@@ -69,15 +72,28 @@ class TivicifyPlayer(private val context: Context) {
             }
 
             override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
-                _isLoading.value = false
-                _errorMessage.value = error.message ?: "Failed to play stream"
+                if (currentCandidateIndex + 1 < candidateUrls.size) {
+                    currentCandidateIndex++
+                    loadCandidateUrl(candidateUrls[currentCandidateIndex])
+                } else {
+                    _isLoading.value = false
+                    _errorMessage.value = error.message ?: "Stream currently offline or unreachable"
+                }
             }
         })
 
         exoPlayer = player
     }
 
-    fun playStream(url: String) {
+    fun playStream(url: String, backupUrls: List<String> = emptyList()) {
+        candidateUrls = (listOf(url) + backupUrls).map { it.trim() }.filter { it.isNotEmpty() }.distinct()
+        currentCandidateIndex = 0
+        if (candidateUrls.isNotEmpty()) {
+            loadCandidateUrl(candidateUrls[0])
+        }
+    }
+
+    private fun loadCandidateUrl(url: String) {
         val player = exoPlayer ?: return
         _errorMessage.value = null
         _isLoading.value = true
@@ -88,7 +104,7 @@ class TivicifyPlayer(private val context: Context) {
             .setReadTimeoutMs(8000)
             .setAllowCrossProtocolRedirects(true)
 
-        if (url.contains(".m3u8", ignoreCase = true)) {
+        if (url.contains(".m3u8", ignoreCase = true) || url.contains("/hls/", ignoreCase = true)) {
             val mediaSource = HlsMediaSource.Factory(dataSourceFactory)
                 .createMediaSource(MediaItem.fromUri(url))
             player.setMediaSource(mediaSource)
